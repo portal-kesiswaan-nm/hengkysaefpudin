@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Laporan Ekstrakurikuler - Hengky Saefpudin, S.Pd</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="assets/nm.png">
+    <meta name="description" content="Portal Laporan Ekstrakurikuler SMK Nuurul Muttaqiin Cisurupan. Dikelola oleh Hengky Saefpudin, S.Pd., Wakasek Bidang Kesiswaan untuk pengelolaan laporan kegiatan, dokumentasi, dan laporan keuangan ekskul secara online.">
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#16964B',
+                        'primary-dark': '#0F6E37',
+                        'primary-light': '#A7E0BC',
+                        yellow: '#F6D41A',
+                        bglight: '#F6F8F7',
+                        darktext: '#24342A',
+                        customborder: '#DCE6DE',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --primary: #16964B;
+            --primary-dark: #0F6E37;
+            --primary-light: #A7E0BC;
+            --yellow: #F6D41A;
+            --white: #FFFFFF;
+            --bg: #F6F8F7;
+            --text: #24342A;
+            --border: #DCE6DE;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Glassmorphism effects */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(22, 150, 75, 0.08) 0%, rgba(167, 224, 188, 0.15) 100%);
+        }
+
+        /* Signature styling */
+        .signature-font {
+            font-family: 'Dancing Script', 'Caveat', cursive, sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F6F8F7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A7E0BC;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #16964B;
+        }
+
+        /* Loading Screen Fade Out */
+        #loading-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        /* Custom Drag and Drop Highlight */
+        .dropzone-active {
+            border-color: var(--primary) !important;
+            background-color: rgba(22, 150, 75, 0.05) !important;
+        }
+
+         /* Jarak indikator dari card slider */
+        .ekskulSwiper .swiper-pagination {
+            position: relative;
+            margin-top: 20px;
+        }
+
+        /* Jarak antar titik */
+        .ekskulSwiper .swiper-pagination-bullet {
+            margin: 0 6px !important;
+            width: 8px;
+            height: 8px;
+            opacity: 0.4;
+        }
+
+        /* Titik aktif */
+        .ekskulSwiper .swiper-pagination-bullet-active {
+            opacity: 1;
+            width: 22px;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-primary-light selection:text-primary-dark">
+
+    <!-- INITIAL LOADING SCREEN -->
+    <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white transition-all duration-500">
+        <div class="relative flex flex-col items-center p-8 max-w-sm text-center">
+            <div class="w-20 h-20 mb-6 relative flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full border-4 border-primary-light border-t-primary animate-spin"></div>
+               
+                    <img src="assets/Hengky Saepudin, S.Pd.jpg" alt="" style="border-radius: 50%;">
+            
+            </div>
+            <h2 id="load-app-name" class="text-xl font-bold font-display text-darktext tracking-tight mb-1">
+                Portal Laporan Ekstrakurikuler
+            </h2>
+            <p id="load-school-name" class="text-xs text-gray-500 font-medium mb-4">
+                SMK Nuurul Muttaqiin Cisurupan
+            </p>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary-dark text-xs font-semibold">
+                <i class="fa-solid fa-user-shield text-xs"></i>
+                <span id="load-manager-name">Dikelola oleh: Hengky Saefpudin, S.Pd</span>
+            </div>
+            <p class="text-[11px] text-gray-400 mt-6">Portal Administrasi Digital untuk Siswa Aktif</p>
+        </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-customborder shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo & Identity --> 
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-full bg-white border border-primary shadow-sm flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+    <img src="assets/nm.png"
+         alt="Logo"
+         class="w-7 h-7 object-contain">
+</div>
+                <div class="flex flex-col">
+                    <span id="nav-app-name" class="font-display font-extrabold text-base sm:text-lg text-darktext leading-tight group-hover:text-primary transition-colors">
+                        Portal Laporan Ekstrakurikuler
+                    </span>
+                    <span id="nav-school" class="text-xs text-gray-500 font-medium flex items-center gap-1">
+                        <i class="fa-solid fa-school text-[10px] text-primary"></i> SMK Nuurul Muttaqiin Cisurupan
+                    </span>
+                </div>
+            </a>
+
+            <!-- CTA & Mobile Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="#form-laporan" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-bold shadow-md shadow-primary/20 hover:bg-primary-dark hover:shadow-lg transition-all transform active:scale-95">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                    <span>Isi Laporan</span>
+                </a>
+                
+                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-darktext hover:bg-gray-100 focus:outline-none" aria-label="Toggle Navigation">
+                    <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-customborder bg-white px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-semibold text-darktext hover:bg-primary/5 hover:text-primary">Beranda</a>
+            <a href="#wakasek" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-semibold text-darktext hover:bg-primary/5 hover:text-primary">Profil Wakasek</a>
+            <a href="#ekskul" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-semibold text-darktext hover:bg-primary/5 hover:text-primary">Organisasi & Ekstrakurikuler</a>
+            <a href="#panduan" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-semibold text-darktext hover:bg-primary/5 hover:text-primary">Panduan Pengisian</a>
+            <div class="pt-2">
+                <a href="#form-laporan" class="mobile-link w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-white font-bold text-center shadow-md">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                    <span>Isi Laporan Kegiatan Sekarang</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <main class="flex-grow">
+        <!-- HERO SECTION -->
+        <section id="beranda" class="hero-gradient py-12 md:py-20 relative overflow-hidden">
+            <!-- Background Decorative Ornaments -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-yellow/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Column Text Content -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-customborder shadow-sm text-xs font-bold text-primary-dark">
+                            <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+                            <!-- <i class="fa-solid fa-shield-halved text-primary"></i> -->
+                            <span>Sistem Administrasi Kesiswaan Respon Cepat</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display text-darktext leading-tight tracking-tight">
+                            Portal Laporan <span class="text-primary underline decoration-yellow decoration-4 underline-offset-8">Ekstrakurikuler</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-gray-600 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Sistem Digital Pengumpulan dan Pengarsipan Laporan Kegiatan Organisasi dan Ekstrakurikuler. Platform digital yang dibuat untuk mempermudah seluruh pembina dan ketua dalam mengirimkan laporan kegiatan secara cepat, rapi, dan terdokumentasi.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#form-laporan" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-base shadow-lg shadow-primary/25 hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-file-pen"></i>
+                                <span>Isi Laporan Sekarang</span>
+                            </a>
+                            <a href="#panduan" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-white hover:bg-gray-50 text-darktext font-bold text-base border border-customborder shadow-sm hover:shadow transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-circle-info text-primary"></i>
+                                <span>Panduan Pengisian</span>
+                            </a>
+                        </div>
+
+                        <!-- Trust Badges -->
+                        <div class="hidden md:flex pt-6 border-t border-customborder/80 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-gray-500 font-semibold">
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-cloud-arrow-up text-primary text-sm"></i> Direct Google Drive Sync
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-table text-primary text-sm"></i> Realtime Spreadsheet Log
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-lock text-primary text-sm"></i> Pengarsipan Terstruktur
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Manager Badge Profile Card -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div id="wakasek" class="relative w-full max-w-md">
+                            <!-- Outer glow & framing -->
+                            <div  class="absolute -inset-1 bg-gradient-to-r from-primary to-yellow rounded-3xl blur-lg opacity-40"></div>
+                            
+                            <div id="wakasek" class="relative glass-card rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/80">
+                                <!-- Top Seal Badge -->
+                                <div class="flex items-center justify-between border-b border-customborder pb-4 mb-6">
+                                    <div class="flex items-center gap-2 text-xs font-bold text-primary-dark uppercase tracking-wider">
+                                        <i class="fa-solid fa-brands fa-instagram text-base text-primary"></i>
+                                        <a href="https://www.instagram.com/hengky_mc?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><span>@hengky_mc</span></a>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs font-bold text-primary-dark uppercase tracking-wider">
+                                        <i class="fa-solid fa-brands fa-tiktok text-base text-primary"></i>
+                                        <a href="https://www.tiktok.com/@hengky_mc3?is_from_webapp=1&sender_device=pc"><span>@hengky_mc3</span></a>
+                                    </div>
+                
+                                </div>
+
+                                <!-- Profile Image Frame -->
+                                <div class="relative mx-auto w-40 h-40 sm:w-48 sm:h-48 mb-6">
+                                    <div class="w-full h-full rounded-2xl overflow-hidden border-4 border-white shadow-lg bg-gray-100 flex items-center justify-center relative group">
+                                        <!-- Placeholder SVG Photo if image fails -->
+                                                <img src="assets/Hengky Saepudin, S.Pd.jpg" alt="">
+                                    </div>
+                                    
+                                </div>
+
+                                <!-- Manager Credentials -->
+                                <div class="text-center space-y-2">
+                                    <h3 id="hero-manager-name" class="text-xl sm:text-2xl font-extrabold font-display text-darktext">
+                                        Hengky Saefpudin, S.Pd
+                                    </h3>
+                                    <p id="hero-position" class="text-sm font-semibold text-primary font-display">
+                                        Wakil Kepala Sekolah Bidang Kesiswaan
+                                    </p>
+                                    <p id="hero-school" class="text-xs text-gray-500 font-medium">
+                                        SMK Nuurul Muttaqiin Cisurupan
+                                    </p>
+                                </div>
+
+                                <!-- Manager Quote snippet -->
+                                <div class="mt-6 p-4 rounded-xl bg-primary/5 border border-primary/10 text-xs text-gray-600 italic text-center leading-relaxed">
+                                    "Mengintegrasikan teknologi digital untuk mempermudah tertib administrasi, dokumentasi, dan akuntabilitas seluruh ekstrakurikuler."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+       
+
+        <!-- EKSTRAKURIKULER LOGO GRID -->
+        <section id="ekskul" class="py-16 bg-bglight">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Header -->
+                <div  class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-xs font-bold tracking-widest text-primary uppercase bg-primary/10 px-3 py-1 rounded-full">
+                        Organisasi & Ekstrakurikuler
+                    </span>
+
+                    <h2 class="text-2xl sm:text-3xl font-extrabold font-display text-darktext mt-3">
+                        Ekstrakurikuler SMK Nuurul Muttaqiin Cisurupan
+                    </h2>
+
+                    <p class="text-sm text-gray-600 mt-2 leading-relaxed">
+                        Pilihan kegiatan ekstrakurikuler untuk mengembangkan karakter, kepemimpinan,
+                        keterampilan, dan prestasi siswa-siswi SMK Nuurul Muttaqiin Cisurupan.
+                    </p>
+
+                    <div class="w-16 h-1 bg-yellow mx-auto mt-4 rounded-full"></div>
+                </div>
+
+            <!-- SWIPER CSS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+        <div class="swiper ekskulSwiper py-2">
+        <div class="swiper-wrapper">
+
+<!-- OSIS -->
+<div class="swiper-slide">
+    <div class="group bg-white rounded-2xl border border-customborder
+                p-4 shadow-xs hover:shadow-xl transition-all
+                text-center h-full">
+
+        <!-- Logo Ekskul -->
+        <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl
+                    bg-blue-50 flex items-center justify-center
+                    text-blue-700 group-hover:scale-110 transition-transform">
+
+            <a href="https://www.instagram.com/osisnuurulmuttaqiin?igsh=dWdoZ2lqZ3cwank5">
+                <img src="assets/Osis.png"
+                     alt="Logo OSIS"
+                     class="max-w-[80px] max-h-[80px] object-contain">
+            </a>
+
+        </div>
+
+        <!-- Nama Ekskul -->
+        <h3 class="mt-3 text-sm font-bold text-darktext">
+            OSIS
+        </h3>
+
+
+
+        <!-- Bidang -->
+        <p class="text-[10px] text-gray-500 mt-2">
+            Organisasi & Kepemimpinan
+        </p>
+
+    </div>
+</div>
+            <!-- MPK -->
+            <div class="swiper-slide">
+            <div class="group bg-white rounded-2xl border border-customborder p-4 shadow-xs hover:shadow-xl transition-all text-center h-full">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl from-slate-100 to-gray-50 flex items-center justify-center text-slate-700 group-hover:scale-110 transition-transform">
+                <a href="https://www.instagram.com/mpksmknm?igsh=MTB3ejYxcXo4d2M5cA=="><img src="assets/MPK.png" alt=""></a>
+                </div>
+                <h3 class="mt-3 text-xs sm:text-sm font-bold text-darktext">MPK</h3>
+        
+
+        <!-- Bidang -->
+        <p class="text-[10px] text-gray-500 mt-2">
+            Organisasi & Kepemimpinan
+        </p>
+            </div>
+            </div>
+
+            <!-- MSC -->
+            <div class="swiper-slide">
+            <div class="group bg-white rounded-2xl border border-customborder p-4 shadow-xs hover:shadow-xl transition-all text-center h-full">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl from-pink-100 to-purple-50 flex items-center justify-center text-pink-700 group-hover:scale-110 transition-transform">
+                <a href="https://www.instagram.com/miniscrive_nm?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><img src="assets/msc.png" alt=""></a>
+                </div>
+                <h3 class="mt-3 text-xs sm:text-sm font-bold text-darktext">MSC</h3>
+        
+
+        <!-- Bidang -->
+        <p class="text-[10px] text-gray-500 mt-2">
+            Organisasi & Kepemimpinan
+        </p>
+            </div>
+            </div>
+
+            <!-- PMR -->
+            <div class="swiper-slide">
+            <div class="group bg-white rounded-2xl border border-customborder p-4 shadow-xs hover:shadow-xl transition-all text-center h-full">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl from-red-100 to-pink-50 flex items-center justify-center text-red-700 group-hover:scale-110 transition-transform">
+                <img src="assets/pmr.png" alt="" style="width: 100%;">
+                </div>
+                <h3 class="mt-3 text-xs sm:text-sm font-bold text-darktext">PMR</h3>
+        
+
+        <!-- Bidang -->
+        <p class="text-[10px] text-gray-500 mt-2">
+            Organisasi & Kepemimpinan
+        </p>
+            </div>
+            </div>
+
+            <!-- PRAMUKA -->
+            <div class="swiper-slide">
+            <div class="group bg-white rounded-2xl border border-customborder p-4 shadow-xs hover:shadow-xl transition-all text-center h-full">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl from-amber-100 to-yellow-50 flex items-center justify-center text-amber-700 group-hover:scale-110 transition-transform">
+                <a href="https://www.instagram.com/pramukasudirakarti_?igsh=MTJ1aGQ0eHVtMTMwMg=="><img src="assets/Pramuka.png" alt=""></a>
+                </div>
+                <h3 class="mt-3 text-xs sm:text-sm font-bold text-darktext">PRAMUKA</h3>
+        
+
+        <!-- Bidang -->
+        <p class="text-[10px] text-gray-500 mt-2">
+            Organisasi & Kepemimpinan
+        </p>
+            </div>
+            </div>
+
+            <!-- PASGIWAMA -->
+            <div class="swiper-slide">
+            <div class="group bg-white rounded-2xl border border-customborder p-4 shadow-xs hover:shadow-xl transition-all text-center h-full">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl from-orange-100 to-red-50 flex items-center justify-center text-orange-700 group-hover:scale-110 transition-transform">
+                <a href="https://www.instagram.com/pasgiwama_?igsh=MzM2MXR1a3czZXQy"><img src="assets/Pasgiwama.png" alt=""></a>
+                </div>
+                <h3 class="mt-3 text-xs sm:text-sm font-bold text-darktext">PASGIWAMA</h3>
+        
+
+        <!-- Bidang -->
+        <p class="text-[10px] text-gray-500 mt-2">
+            Organisasi & Kepemimpinan
+        </p>
+            </div>
+            </div>
+
+            <!-- ROHIS -->
+            <div class="swiper-slide">
+            <div class="group bg-white rounded-2xl border border-customborder p-4 shadow-xs hover:shadow-xl transition-all text-center h-full">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl from-emerald-100 to-green-50 flex items-center justify-center text-emerald-700 group-hover:scale-110 transition-transform">
+                <img src="assets/rohis.png" alt="">
+                </div>
+                <h3 class="mt-3 text-xs sm:text-sm font-bold text-darktext">ROHIS</h3>
+        
+
+        <!-- Bidang -->
+        <p class="text-[10px] text-gray-500 mt-2">
+            Organisasi & Kepemimpinan
+        </p>
+            </div>
+            </div>
+
+            <!-- CMMC -->
+            <div class="swiper-slide">
+            <div class="group bg-white rounded-2xl border border-customborder p-4 shadow-xs hover:shadow-xl transition-all text-center h-full">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl from-cyan-100 to-sky-50 flex items-center justify-center text-cyan-700 group-hover:scale-110 transition-transform">
+                <img src="assets/cmmc.png" alt="">
+                </div>
+                <h3 class="mt-3 text-xs sm:text-sm font-bold text-darktext">CMMC</h3>
+        
+
+        <!-- Bidang -->
+        <p class="text-[10px] text-gray-500 mt-2">
+            Organisasi & Kepemimpinan
+        </p>
+            </div>
+            </div>
+
+            <!-- PKS -->
+            <div class="swiper-slide">
+            <div class="group bg-white rounded-2xl border border-customborder p-4 shadow-xs hover:shadow-xl transition-all text-center h-full">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl from-yellow-100 to-amber-50 flex items-center justify-center text-yellow-700 group-hover:scale-110 transition-transform">
+                <a href="https://www.instagram.com/pkssmknm_?igsh=cmc0b216aXVuNGFp"><img src="assets/PKS.png" alt=""></a>
+                </div>
+                <h3 class="mt-3 text-xs sm:text-sm font-bold text-darktext">PKS</h3>
+        
+
+        <!-- Bidang -->
+        <p class="text-[10px] text-gray-500 mt-2">
+            Organisasi & Kepemimpinan
+        </p>
+            </div>
+            </div>
+
+            <!-- BKC -->
+            <div class="swiper-slide">
+            <div class="group bg-white rounded-2xl border border-customborder p-4 shadow-xs hover:shadow-xl transition-all text-center h-full">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl from-gray-200 to-slate-50 flex items-center justify-center text-gray-700 group-hover:scale-110 transition-transform">
+                <a href="https://www.instagram.com/nm_karate_team?igsh=MTh6Y3poZzE4bHMxNQ=="><img src="assets/BKC.png" alt="" style="border-radius: 50%;"></a>
+                </div>
+                <h3 class="mt-3 text-xs sm:text-sm font-bold text-darktext">BKC</h3>
+        
+
+        <!-- Bidang -->
+        <p class="text-[10px] text-gray-500 mt-2">
+            Organisasi & Kepemimpinan
+        </p>
+            </div>
+            </div>
+
+            <!-- PENCAK SILAT -->
+            <div class="swiper-slide">
+            <div class="group bg-white rounded-2xl border border-customborder p-4 shadow-xs hover:shadow-xl transition-all text-center h-full">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl from-slate-100 to-gray-50 flex items-center justify-center text-slate-700 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-hand-back-fist text-2xl sm:text-3xl"></i>
+                </div>
+                <h3 class="mt-3 text-xs sm:text-sm font-bold text-darktext">PENCAK SILAT</h3>
+        
+
+        <!-- Bidang -->
+        <p class="text-[10px] text-gray-500 mt-2">
+            Organisasi & Kepemimpinan
+        </p>
+            </div>
+            </div>
+
+            <!-- FUTSAL -->
+            <div class="swiper-slide">
+            <div class="group bg-white rounded-2xl border border-customborder p-4 shadow-xs hover:shadow-xl transition-all text-center h-full">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl from-blue-100 to-sky-50 flex items-center justify-center text-blue-700 group-hover:scale-110 transition-transform">
+                <img src="assets/futsal.png" alt="" style="border-radius: 50%;">
+                </div>
+                <h3 class="mt-3 text-xs sm:text-sm font-bold text-darktext">FUTSAL</h3>
+        
+
+        <!-- Bidang -->
+        <p class="text-[10px] text-gray-500 mt-2">
+            Organisasi & Kepemimpinan
+        </p>
+            </div>
+            </div>
+
+            <!-- Sepak BOla -->
+            <div class="swiper-slide">
+            <div class="group bg-white rounded-2xl border border-customborder p-4 shadow-xs hover:shadow-xl transition-all text-center h-full">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl from-blue-100 to-sky-50 flex items-center justify-center text-blue-700 group-hover:scale-110 transition-transform">
+                <img src="assets/sepakbolanm.png" alt="" style="border-radius: 50%;">
+                </div>
+                <h3 class="mt-3 text-xs sm:text-sm font-bold text-darktext">SEPAK BOLA</h3>
+        
+
+        <!-- Bidang -->
+        <p class="text-[10px] text-gray-500 mt-2">
+            Organisasi & Kepemimpinan
+        </p>
+            </div>
+            </div>
+        </div>
+
+        <div class="swiper-pagination mt-4" style="margin-top: 20px;"></div>
+        </div>
+
+        <!-- SWIPER JS -->
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+        <script>
+        new Swiper('.ekskulSwiper', {
+            loop: true,
+            spaceBetween: 16,
+            grabCursor: true,
+            autoplay: {
+            delay: 2500,
+            disableOnInteraction: false,
+            },
+            pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+            },
+            breakpoints: {
+            0: { slidesPerView: 2 },
+            640: { slidesPerView: 3 },
+            1024: { slidesPerView: 6 }
+            }
+        });
+        </script>
+
+            </div>
+        </section>
+        
+        <!-- LIGHTBOX MODAL -->
+        <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl relative animate-scaleUp">
+                <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/50 text-white hover:bg-black flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="h-64 bg-gradient-to-br from-primary-dark to-primary flex flex-col items-center justify-center text-white p-6 relative">
+                    <i id="lightbox-icon" class="fa-solid fa-camera text-6xl opacity-30 mb-2"></i>
+                    <span id="lightbox-category" class="px-3 py-1 rounded-full bg-yellow text-darktext text-xs font-bold uppercase mb-2"></span>
+                    <h3 id="lightbox-title" class="text-xl font-bold font-display text-center leading-snug"></h3>
+                </div>
+                <div class="p-6 space-y-3">
+                    <div class="flex items-center gap-2 text-xs font-semibold text-gray-500">
+                        <i class="fa-solid fa-users text-primary"></i>
+                        <span id="lightbox-org"></span>
+                    </div>
+                    <p class="text-xs text-gray-600 leading-relaxed">
+                        Dokumentasi resmi kegiatan ekstrakurikuler yang disetujui dan diawasi oleh Kesiswaan SMK Nuurul Muttaqiin Cisurupan di bawah pengawasan Wakasek Hengky Saefpudin, S.Pd
+                    </p>
+                    <div class="pt-3 flex justify-end">
+                        <button onclick="closeLightbox()" class="px-5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-darktext text-xs font-bold">
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARA MENGIRIM LAPORAN (STEP GUIDE) -->
+        <section id="panduan" class="py-16 bg-white border-b border-customborder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <span class="text-xs font-bold tracking-widest text-primary uppercase bg-primary/10 px-3 py-1 rounded-full">
+                        Prosedur Administrasi
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold font-display text-darktext mt-2">
+                        Cara Mengirim Laporan Kegiatan
+                    </h2>
+                    <p class="text-sm text-gray-600 mt-1">4 Langkah praktis pelaporan kegiatan ekstrakurikuler</p>
+                    <div class="w-16 h-1 bg-yellow mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <!-- Step 1 -->
+                    <div class="relative bg-bglight p-6 rounded-2xl border border-customborder flex flex-col justify-between hover:border-primary transition-all">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-10 h-10 rounded-xl bg-primary text-white font-extrabold font-display flex items-center justify-center text-sm shadow-md">
+                                    01
+                                </span>
+                                <i class="fa-solid fa-address-card text-2xl text-primary/30"></i>
+                            </div>
+                            <h3 class="text-base font-bold font-display text-darktext mb-2">Isi Identitas</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Lengkapi nama ketua, nomor WhatsApp aktif, nama ekstrakurikuler, pembina, serta semester ajaran.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-customborder/60 text-[11px] text-primary font-semibold flex items-center gap-1">
+                            <i class="fa-solid fa-circle-check"></i> Verifikasi Pengurus
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative bg-bglight p-6 rounded-2xl border border-customborder flex flex-col justify-between hover:border-primary transition-all">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-10 h-10 rounded-xl bg-primary text-white font-extrabold font-display flex items-center justify-center text-sm shadow-md">
+                                    02
+                                </span>
+                                <i class="fa-solid fa-file-lines text-2xl text-primary/30"></i>
+                            </div>
+                            <h3 class="text-base font-bold font-display text-darktext mb-2">Informasi Kegiatan</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Tuliskan nama kegiatan, jenis (Latihan/Lomba/Rapat), tanggal, lokasi, jumlah peserta, dan deskripsi singkat.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-customborder/60 text-[11px] text-primary font-semibold flex items-center gap-1">
+                            <i class="fa-solid fa-circle-check"></i> Rincian Lengkap
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative bg-bglight p-6 rounded-2xl border border-customborder flex flex-col justify-between hover:border-primary transition-all">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-10 h-10 rounded-xl bg-primary text-white font-extrabold font-display flex items-center justify-center text-sm shadow-md">
+                                    03
+                                </span>
+                                <i class="fa-solid fa-cloud-arrow-up text-2xl text-primary/30"></i>
+                            </div>
+                            <h3 class="text-base font-bold font-display text-darktext mb-2">Upload Dokumentasi</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Upload foto dokumentasi (Maks 10 foto) serta file PDF Laporan Kegiatan & PDF Laporan Keuangan (Maks 10MB).
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-customborder/60 text-[11px] text-primary font-semibold flex items-center gap-1">
+                            <i class="fa-solid fa-circle-check"></i> Format JPG/PNG/PDF
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative bg-bglight p-6 rounded-2xl border border-customborder flex flex-col justify-between hover:border-primary transition-all">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-10 h-10 rounded-xl bg-primary text-white font-extrabold font-display flex items-center justify-center text-sm shadow-md">
+                                    04
+                                </span>
+                                <i class="fa-solid fa-paper-plane text-2xl text-2xl text-primary/30"></i>
+                            </div>
+                            <h3 class="text-base font-bold font-display text-darktext mb-2">Kirim & Arsipkan</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Sistem akan memproses laporan dan menyimpan seluruh file ke folder Google Drive sesuai ekstrakurikuler masing-masing.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-customborder/60 text-[11px] text-primary font-semibold flex items-center gap-1">
+                            <i class="fa-solid fa-circle-check"></i> Auto Saved Drive
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORM LAPORAN KEGIATAN (MAIN CORE APP) -->
+        <section id="form-laporan" class="py-16 bg-bglight relative">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"> -->
+
+            <!-- FOTO / LOGO BESAR DI ATAS FORM -->
+            <!-- LOGO BESAR DI ATAS FORM -->
+            <div class="relative flex justify-center z-10 mb-[-18px]">
+                <div class="w-full max-w-[92%] sm:max-w-md lg:max-w-xl px-2 sm:px-0">
+                    <img src="assets/tim.png"
+                        alt="Portal Kesiswaan"
+                        class="w-full h-auto object-contain drop-shadow-xl">
+                </div>
+            </div>
+
+
+            
+                        
+                        <!-- Main Form Header Card -->
+                        <!-- Main Form Header Card -->
+            <div class="relative z-20 bg-gradient-to-r from-primary-dark via-primary to-primary-dark text-white rounded-t-3xl pt-10 sm:pt-12 p-6 sm:p-8 shadow-xl overflow-hidden">
+                            <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+                            <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                                <div>
+                                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold mb-2">
+                                        <i class="fa-solid fa-paper-plane text-yellow"></i>
+                                        <span>Form Resmi Pelaporan Ekstrakurikuler</span>
+                                    </div>
+                                    <h2 class="text-2xl sm:text-3xl font-extrabold font-display tracking-tight">
+                                        Form Pengiriman Laporan Kegiatan
+                                    </h2>
+                                    <p class="text-xs sm:text-sm text-primary-light mt-1">
+                                        Portal Administrasi Digital Kesiswaan &bull; SMK Nuurul Muttaqiin Cisurupan
+                                    </p>
+                                </div>
+
+                        <div class="bg-white/10 backdrop-blur-md p-3.5 rounded-2xl border border-white/20 text-right self-stretch sm:self-auto flex sm:flex-col justify-between items-end">
+                            <span class="text-[10px] text-gray-200 uppercase font-bold">Dikelola Oleh</span>
+                            <span class="text-xs sm:text-sm font-extrabold text-yellow font-display">Hengky Saefpudin, S.Pd</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Card Body -->
+                <div class="bg-white rounded-b-3xl p-6 sm:p-10 border-x border-b border-customborder shadow-xl space-y-10">
+                    <form id="reportForm" onsubmit="handleFormSubmit(event)" class="space-y-8">
+                        
+                        <!-- SECTION 1: DATA PELAPOR -->
+                        <div>
+                            <div class="flex items-center gap-3 border-b border-customborder pb-3 mb-6">
+                                <div class="w-9 h-9 rounded-xl bg-primary/10 text-primary font-bold flex items-center justify-center text-sm">
+                                    1
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold font-display text-darktext">Data Pelapor</h3>
+                                    <p class="text-xs text-gray-500">Identitas penanggung jawab pengiriman laporan</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                        Nama Ketua / Pelapor <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="namaKetua" required placeholder="Contoh: Hengky Saefpudin" class="w-full px-4 py-3 rounded-xl border border-customborder focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                        Nomor WhatsApp <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="tel" id="whatsapp" required
+                                    placeholder="Contoh: 081234567890"
+                                    oninvalid="this.setCustomValidity('Nomor WhatsApp minimal 10 digit dan hanya boleh angka')"
+                                    oninput="this.setCustomValidity('')" class="w-full px-4 py-3 rounded-xl border border-customborder focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                        Nama Ekstrakurikuler <span class="text-red-500">*</span>
+                                    </label>
+                                    <select id="ekstrakurikuler" required class="w-full px-4 py-3 rounded-xl border border-customborder focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all bg-white">
+                                        <option value="">-- Pilih Ekstrakurikuler --</option>
+                                        <option value="OSIS">Organisasi Siswa Intra Sekolah</option>
+                                        <option value="MPK">Majelis Permusyawaratan Kelas</option>
+                                        <option value="MSC">Mini Sanggar Creative</option>
+                                        <option value="MPR">Palang Merah Remaja</option>
+                                        <option value="PRAMUKA">Pramuka</option>
+                                        <option value="PASGIWAMA">PASGIWAMA</option>
+                                        <option value="ROHIS">Rohani Islam</option>
+                                        <option value="CMMC">CMMC</option>
+                                        <option value="PKS">PKS</option>
+                                        <option value="BKC">Bandung Karate Club</option>
+                                        <option value="PENCAK SILAT">Pencak Silat</option>
+                                        <option value="FUTSAL">Futsal</option>
+                                        <option value="SEPAK BOLA">Sepak Bola</option>
+                                        <option value="VOLI">Voli</option>
+                                        <option value="ATLETIK">Atletik</option>
+                                        <option value="BADMINTON">Badminton</option>
+                                        <option 
+                                        value="KESISWAAN">Kesiswaan</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                        Nama Pembina <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="pembina" required placeholder="Contoh: Hengky Saefpudin" class="w-full px-4 py-3 rounded-xl border border-customborder focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                        Tahun Ajaran <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="tahunAjaran" value="2025/2026" required class="w-full px-4 py-3 rounded-xl border border-customborder focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all bg-gray-50">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                        Semester <span class="text-red-500">*</span>
+                                    </label>
+                                    <select id="semester" required class="w-full px-4 py-3 rounded-xl border border-customborder focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all bg-white">
+                                        <option value="Genap">Genap</option>
+                                        <option value="Ganjil">Ganjil</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SECTION 2: INFORMASI KEGIATAN -->
+                        <div>
+                            <div class="flex items-center gap-3 border-b border-customborder pb-3 mb-6">
+                                <div class="w-9 h-9 rounded-xl bg-primary/10 text-primary font-bold flex items-center justify-center text-sm">
+                                    2
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold font-display text-darktext">Informasi Kegiatan</h3>
+                                    <p class="text-xs text-gray-500">Rincian pelaksanaan kegiatan yang dilaporkan</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                        Nama Kegiatan <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="namaKegiatan" required placeholder="Contoh: Latihan Gabungan & Pelatihan Pertolongan Pertama" class="w-full px-4 py-3 rounded-xl border border-customborder focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                        Jenis Kegiatan <span class="text-red-500">*</span>
+                                    </label>
+                                    <select id="jenisKegiatan" required class="w-full px-4 py-3 rounded-xl border border-customborder focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all bg-white">
+                                        <option value="Latihan">Latihan Rutin</option>
+                                        <option value="Lomba">Lomba / Kompetisi</option>
+                                        <option value="Rapat">Rapat / Evaluasi</option>
+                                        <option value="Bakti Sosial">Bakti Sosial</option>
+                                        <option value="Kunjungan">Kunjungan</option>
+                                        <option value="Studi Banding">Studi Banding</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                        Tanggal Pelaksanaan <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="date" id="tanggalKegiatan" required class="w-full px-4 py-3 rounded-xl border border-customborder focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all bg-white">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                        Lokasi Kegiatan <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="lokasi" required placeholder="Contoh: Lapangan Utama SMK Nuurul Muttaqiin" class="w-full px-4 py-3 rounded-xl border border-customborder focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                        Jumlah Peserta <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="number" id="jumlahPeserta" required min="1" placeholder="Contoh: 45" class="w-full px-4 py-3 rounded-xl border border-customborder focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all">
+                                </div>
+
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                        Deskripsi & Hasil Kegiatan <span class="text-red-500">*</span>
+                                    </label>
+                                    <textarea id="deskripsi" required rows="4" placeholder="Jelaskan secara ringkas jalannya kegiatan, susunan acara, dan pencapaian/hasil yang diperoleh..." class="w-full px-4 py-3 rounded-xl border border-customborder focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all resize-y"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SECTION 3: UPLOAD DOKUMEN -->
+                        <div>
+                            <div class="flex items-center gap-3 border-b border-customborder pb-3 mb-6">
+                                <div class="w-9 h-9 rounded-xl bg-primary/10 text-primary font-bold flex items-center justify-center text-sm">
+                                    3
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold font-display text-darktext">Upload Dokumen & Foto</h3>
+                                    <p class="text-xs text-gray-500">Unggah bukti foto kegiatan dan berkas PDF pendukung</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-6">
+                                
+                                <!-- Foto Dokumentasi Dropzone -->
+                                <div>
+                                    <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                        Foto Dokumentasi Kegiatan (Maksimal 10 Foto - JPG/PNG) <span class="text-red-500">*</span>
+                                    </label>
+                                    <div id="photo-dropzone" class="border-2 border-dashed border-customborder hover:border-primary rounded-2xl p-6 text-center bg-gray-50/50 hover:bg-primary/5 transition-all cursor-pointer">
+                                        <input type="file" id="fotoFiles" accept="image/jpeg,image/png" multiple class="hidden" onchange="handlePhotoSelect(event)">
+                                        <div onclick="document.getElementById('fotoFiles').click()" class="space-y-2">
+                                            <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto text-xl">
+                                                <i class="fa-solid fa-images"></i>
+                                            </div>
+                                            <p class="text-xs font-bold text-darktext">Klik atau tarik foto ke area ini</p>
+                                            <p class="text-[11px] text-gray-400">Format: JPG, JPEG, PNG (Maksimal 10 file foto)</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Photo Preview Grid -->
+                                    <div id="photo-preview-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4 hidden"></div>
+                                </div>
+
+                                <!-- PDF Laporan Kegiatan Dropzone -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                            File Laporan Kegiatan (Maks.10MB)
+                                        </label>
+                                        <div class="border border-customborder rounded-xl p-4 bg-white flex items-center justify-between">
+                                            <div class="flex items-center gap-3 overflow-hidden">
+                                                <div class="w-10 h-10 rounded-lg bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+                                                    <i class="fa-solid fa-file-pdf text-lg"></i>
+                                                </div>
+                                                <div class="truncate">
+                                                    <p id="pdf-kegiatan-name" class="text-xs font-semibold text-gray-700 truncate">Belum ada file dipilih</p>
+                                                    <p class="text-[10px] text-gray-400">Laporan Resmi (.pdf)</p>
+                                                </div>
+                                            </div>
+                                            <label class="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-bold text-darktext cursor-pointer shrink-0">
+                                                Pilih PDF
+                                                <input type="file" id="pdfKegiatan" accept="application/pdf" class="hidden" onchange="handlePdfSelect(event, 'pdfKegiatan', 'pdf-kegiatan-name')">
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- PDF Laporan Keuangan Dropzone -->
+                                    <div>
+                                        <label class="block text-xs font-bold text-darktext uppercase mb-1">
+                                            File Laporan Keuangan (Maks.10MB)
+                                        </label>
+                                        <div class="border border-customborder rounded-xl p-4 bg-white flex items-center justify-between">
+                                            <div class="flex items-center gap-3 overflow-hidden">
+                                                <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                                                    <i class="fa-solid fa-file-invoice-dollar text-lg"></i>
+                                                </div>
+                                                <div class="truncate">
+                                                    <p id="pdf-keuangan-name" class="text-xs font-semibold text-gray-700 truncate">Belum ada file dipilih</p>
+                                                    <p class="text-[10px] text-gray-400">RAB / Keuangan (.pdf)</p>
+                                                </div>
+                                            </div>
+                                            <label class="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-bold text-darktext cursor-pointer shrink-0">
+                                                Pilih PDF
+                                                <input type="file" id="pdfKeuangan" accept="application/pdf" class="hidden" onchange="handlePdfSelect(event, 'pdfKeuangan', 'pdf-keuangan-name')">
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- UPLOAD PROGRESS & STATUS CONTAINER -->
+                        <div id="submit-progress-container" class="hidden space-y-2 p-4 rounded-xl bg-primary/5 border border-primary/20">
+                            <div class="flex items-center justify-between text-xs font-bold text-primary-dark">
+                                <span id="progress-status-text">Memproses dan mengunggah berkas...</span>
+                                <span id="progress-percentage-text">0%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
+                                <div id="progress-bar" class="bg-primary h-2.5 rounded-full transition-all duration-300 w-0"></div>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 border-t border-customborder flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+
+    <!-- Kode Portal -->
+    <div class="w-full lg:max-w-xs">
+        <label class="block text-xs font-bold text-darktext uppercase mb-2">
+            Kode Portal
+        </label>
+
+        <div class="relative group">
+            <i class="fa-solid fa-shield-halved absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors"></i>
+
+            <input type="text"
+                id="aksesPassword"
+                placeholder="Masukkan kode dari kesiswaan"
+                required
+                oninvalid="this.setCustomValidity('Masukkan Kode dari Pak Hengky')"
+                oninput="this.setCustomValidity('')"
+                class="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-customborder bg-white shadow-xs focus:border-primary focus:ring-4 focus:ring-primary/10 text-sm outline-none transition-all">
+        </div>
+    </div>
+
+    <!-- Tombol Aksi -->
+    <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+
+        <button type="button"
+            onclick="resetForm()"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-lg shadow-red-500/20 hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2">
+
+            <i class="fa-solid fa-rotate-left"></i>
+            Reset Form
+        </button>
+
+        <button type="submit"
+            id="btn-submit"
+            class="w-full sm:w-auto sm:min-w-[190px] px-6 py-3.5 rounded-2xl bg-primary hover:bg-primary-dark text-white font-bold text-sm shadow-lg shadow-primary/20 hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2">
+
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Kirim Laporan</span>
+        </button>
+
+    </div>
+
+</div>
+
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- APPS SCRIPT CODE GENERATOR MODAL -->
+    <div id="script-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <!-- Modal Header -->
+            <div class="p-6 bg-emerald-950 text-white flex items-center justify-between border-b border-emerald-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-yellow text-darktext font-bold flex items-center justify-center">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold font-display">Backend Google Apps Script (Code.gs)</h3>
+                        <p class="text-xs text-emerald-300">Panduan setup Spreadsheet, Drive, & Web App</p>
+                    </div>
+                </div>
+                <button onclick="closeScriptModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 overflow-y-auto space-y-4 text-xs text-gray-700">
+                <p class="leading-relaxed">
+                    Salin kode di bawah ini ke dalam <strong>Google Apps Script Editor</strong> di Google Spreadsheet Anda, lalu lakukan <strong>Deploy as Web App</strong> (Execute as: <em>Me</em>, Access: <em>Anyone</em>).
+                </p>
+
+                <!-- Code Container -->
+                <div class="relative bg-gray-900 text-emerald-400 p-4 rounded-xl font-mono text-[11px] overflow-x-auto max-h-96">
+                    <button onclick="copyAppsScriptCode()" class="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-primary text-white text-[11px] font-sans font-bold hover:bg-primary-dark shadow">
+                        <i class="fa-solid fa-copy mr-1"></i> Copy Code.gs
+                    </button>
+                    <pre id="apps-script-code-block"></pre>
+                </div>
+
+                <div class="p-4 rounded-xl bg-yellow/10 border border-yellow/30 space-y-1">
+                    <p class="font-bold text-yellow-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-lightbulb text-yellow-600"></i> Petunjuk Langkah Singkat:
+                    </p>
+                    <ol class="list-decimal list-inside text-yellow-950 space-y-1 pl-1">
+                        <li>Buat Spreadsheet baru di Google Drive bernama: <strong>Portal Laporan Ekstrakurikuler</strong></li>
+                        <li>Buka menu <em>Extensions &gt; Apps Script</em>.</li>
+                        <li>Hapus seluruh kode bawaan dan tempel kode <code>Code.gs</code> di atas.</li>
+                        <li>Klik <strong>Deploy &gt; New Deployment &gt; Web app</strong>.</li>
+                        <li>Atur <em>Execute as: Me</em> dan <em>Who has access: Anyone</em>.</li>
+                        <li>Salin URL Web App yang dihasilkan dan masukkan pada kolom URL di Form portal ini.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 bg-gray-50 border-t border-customborder flex justify-end">
+                <button onclick="closeScriptModal()" class="px-5 py-2 rounded-xl bg-gray-200 hover:bg-gray-300 font-bold text-xs text-darktext">
+                    Tutup Modal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER BRANDING -->
+    <footer class="bg-darktext text-white pt-12 pb-8 border-t-4 border-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-gray-700">
+                
+                <!-- Left Brand Column -->
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-white border border-primary shadow-sm flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+    <img src="assets/nm.png"
+         alt="Logo"
+         class="w-7 h-7 object-contain">
+</div>
+                        <div>
+                            <h4 id="footer-app-name" class="font-display font-extrabold text-base text-white">Portal Laporan Ekstrakurikuler</h4>
+                            <p id="footer-school" class="text-xs text-gray-400">SMK Nuurul Muttaqiin Cisurupan</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed max-w-sm">
+                        Sistem portal administrasi digital pribadi yang dikelola langsung oleh Wakil Kepala Sekolah Bidang Kesiswaan untuk memfasilitasi pengumpulan dan pengarsipan laporan kegiatan ekstrakurikuler.
+                    </p>
+                </div>
+
+                <!-- Middle Links -->
+                <div class="md:col-span-3 space-y-2">
+                    <h5 class="text-xs font-bold text-yellow uppercase tracking-wider">Tautan Cepat</h5>
+                    <ul class="space-y-1.5 text-xs text-gray-300">
+                        <li><a href="#beranda" class="hover:text-primary transition-colors">Beranda Portal</a></li>
+                        <li><a href="#wakasek" class="hover:text-primary transition-colors">Profil Pengelola Wakasek</a></li>
+                        <li><a href="#ekskul" class="hover:text-primary transition-colors">Organisasi & Ekstrakurikuler</a></li>
+                        <li><a href="#panduan" class="hover:text-primary transition-colors">Panduan Pengisian</a></li>
+                        <li><a href="#form-laporan" class="hover:text-primary transition-colors">Form Pengiriman Laporan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Right Manager Creds -->
+                <div class="md:col-span-4 space-y-2">
+                    <h5 class="text-xs font-bold text-yellow uppercase tracking-wider">Identitas Pengelola</h5>
+                    
+                        <p id="footer-manager-name" class="text-sm font-bold text-white font-display">Hengky Saefpudin, S.Pd</p>
+                        <p id="footer-position" class="text-xs text-primary-light font-semibold">Wakil Kepala Sekolah Bidang Kesiswaan</p>
+                        <a href="https://www.instagram.com/smknm.cisurupan_official?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><p class="text-[11px] text-gray-400"><i class="fa-solid fa-brands fa-instagram"></i> SMK Nuurul Muttaqiin Cisurupan</p></a>
+                </div>
+
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-2">
+                <p>&copy; 2026 Portal Laporan Ekstrakurikuler SMK NM.</p>
+                <p>Designed & Develoved by <a href="https://www.instagram.com/tedifirdaus7/" style="font-weight: 500; color: white;">@Tedi Firdaus</a>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CUSTOM TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        // APP CONFIGURATION OBJECT (Single file embedded config)
+        const APP_CONFIG = {
+            appName: "Portal Laporan Ekstrakurikuler",
+            managerName: "Hengky Saefpudin, S.Pd",
+            position: "Wakil Kepala Sekolah Bidang Kesiswaan",
+            school: "SMK Nuurul Muttaqiin Cisurupan",
+            managerPhoto: "assets/profile.jpg",
+            logo: "assets/logo.png",
+            heroImage: "assets/hero.jpg"
+        };
+
+        // GAS CODE GS TEMPLATE
+        const GOOGLE_APPS_SCRIPT_CODE = `/**
+ * BACKEND CODE.GS - PORTAL LAPORAN EKSTRAKURIKULER
+ * Pengelola: Hengky Saefpudin, S.Pd (Wakasek Bidang Kesiswaan)
+ * SMK Nuurul Muttaqiin Cisurupan
+ */
+
+function doGet(e) {
+  return ContentService.createTextOutput(JSON.stringify({
+    "status": "success",
+    "message": "API Portal Laporan Ekstrakurikuler Aktif"
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName("Laporan");
+    
+    if (!sheet) {
+      sheet = ss.insertSheet("Laporan");
+      sheet.appendRow([
+        "Timestamp", "Nomor Laporan", "Nama Ketua", "WhatsApp", 
+        "Ekstrakurikuler", "Pembina", "Tahun Ajaran", "Semester", 
+        "Nama Kegiatan", "Jenis", "Tanggal", "Lokasi", 
+        "Jumlah Peserta", "Deskripsi", "Link Foto", 
+        "Link PDF Kegiatan", "Link PDF Keuangan"
+      ]);
+    }
+
+    // Auto-generate Laporan ID (LAP-2026-0001)
+    var lastRow = sheet.getLastRow();
+    var count = lastRow > 1 ? lastRow : 1;
+    var formattedCount = ("0000" + count).slice(-4);
+    var nomorLaporan = "LAP-2026-" + formattedCount;
+
+    // Create / Find Folders in Google Drive
+    var parentFolder = getOrCreateFolder("Portal Laporan Ekstrakurikuler");
+    var yearFolder = getOrCreateFolder("2026", parentFolder);
+    var ekskulFolder = getOrCreateFolder(data.ekstrakurikuler || "Umum", yearFolder);
+    var fotoFolder = getOrCreateFolder("Foto", ekskulFolder);
+    var pdfKegiatanFolder = getOrCreateFolder("Laporan Kegiatan", ekskulFolder);
+    var pdfKeuanganFolder = getOrCreateFolder("Laporan Keuangan", ekskulFolder);
+
+    // Save Photos to Drive
+    var fotoLinks = [];
+    if (data.fotoFiles && data.fotoFiles.length > 0) {
+      for (var i = 0; i < data.fotoFiles.length; i++) {
+        var fileObj = data.fotoFiles[i];
+        var blob = Utilities.newBlob(Utilities.base64Decode(fileObj.base64), fileObj.mimeType, nomorLaporan + "_Foto_" + (i+1) + "_" + fileObj.name);
+        var file = fotoFolder.createFile(blob);
+        fotoLinks.push(file.getUrl());
+      }
+    }
+
+    // Save PDF Laporan Kegiatan to Drive
+    var pdfKegiatanLink = "";
+    if (data.pdfKegiatan) {
+      var blobKeg = Utilities.newBlob(Utilities.base64Decode(data.pdfKegiatan.base64), "application/pdf", nomorLaporan + "_Laporan_Kegiatan_" + data.pdfKegiatan.name);
+      var fileKeg = pdfKegiatanFolder.createFile(blobKeg);
+      pdfKegiatanLink = fileKeg.getUrl();
+    }
+
+    // Save PDF Laporan Keuangan to Drive
+    var pdfKeuanganLink = "";
+    if (data.pdfKeuangan) {
+      var blobKeu = Utilities.newBlob(Utilities.base64Decode(data.pdfKeuangan.base64), "application/pdf", nomorLaporan + "_Laporan_Keuangan_" + data.pdfKeuangan.name);
+      var fileKeu = pdfKeuanganFolder.createFile(blobKeu);
+      pdfKeuanganLink = fileKeu.getUrl();
+    }
+
+    // Append Row to Spreadsheet
+    sheet.appendRow([
+      new Date(),
+      nomorLaporan,
+      data.namaKetua,
+      data.whatsapp,
+      data.ekstrakurikuler,
+      data.pembina,
+      data.tahunAjaran,
+      data.semester,
+      data.namaKegiatan,
+      data.jenisKegiatan,
+      data.tanggalKegiatan,
+      data.lokasi,
+      data.jumlahPeserta,
+      data.deskripsi,
+      fotoLinks.join(", "),
+      pdfKegiatanLink,
+      pdfKeuanganLink
+    ]);
+
+    return ContentService.createTextOutput(JSON.stringify({
+      "status": "success",
+      "nomorLaporan": nomorLaporan,
+      "message": "Laporan berhasil dikirim dan diarsipkan"
+    })).setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({
+      "status": "error",
+      "message": error.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function getOrCreateFolder(folderName, parent) {
+  var folders = parent ? parent.getFoldersByName(folderName) : DriveApp.getFoldersByName(folderName);
+  if (folders.hasNext()) {
+    return folders.next();
+  } else {
+    return parent ? parent.createFolder(folderName) : DriveApp.createFolder(folderName);
+  }
+}`;
+
+        // Local State
+        let uploadedPhotos = [];
+        let pdfKegiatanData = null;
+        let pdfKeuanganData = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Apply Configuration to UI
+            applyAppConfig();
+
+            // Hide Preloader
+            setTimeout(() => {
+                const loader = document.getElementById('loading-screen');
+                if (loader) loader.classList.add('fade-out');
+            }, 800);
+
+            // Initialize Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            // Load saved Web App URL
+            const savedUrl = localStorage.getItem('APPS_SCRIPT_URL') || '';
+            const scriptUrlInput = document.getElementById('script-url-input');
+            if (scriptUrlInput) scriptUrlInput.value = savedUrl;
+
+            // Load Apps Script Code into Modal
+            const codeBlock = document.getElementById('apps-script-code-block');
+            if (codeBlock) codeBlock.textContent = GOOGLE_APPS_SCRIPT_CODE;
+
+            // Load History Table
+            renderHistoryTable();
+
+            // Gallery Category Filtering
+            initGalleryFilters();
+        });
+
+        // Apply Configuration helper
+        function applyAppConfig() {
+            document.title = `${APP_CONFIG.appName} - ${APP_CONFIG.managerName}`;
+            
+            // Text Replacements
+            const idsMap = {
+                'nav-app-name': APP_CONFIG.appName,
+                'nav-school': `<i class="fa-solid fa-school text-[10px] text-primary"></i> ${APP_CONFIG.school}`,
+                'load-app-name': APP_CONFIG.appName,
+                'load-school-name': APP_CONFIG.school,
+                'load-manager-name': `Dikelola oleh: ${APP_CONFIG.managerName}`,
+                'hero-manager-name': APP_CONFIG.managerName,
+                'hero-position': APP_CONFIG.position,
+                'hero-school': APP_CONFIG.school,
+                'footer-app-name': APP_CONFIG.appName,
+                'footer-school': APP_CONFIG.school,
+                'footer-manager-name': APP_CONFIG.managerName,
+                'footer-position': APP_CONFIG.position
+            };
+
+            for (let [id, val] of Object.entries(idsMap)) {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = val;
+            }
+        }
+
+        
+
+
+        function handlePhotoSelect(event) {
+            const files = Array.from(event.target.files);
+            if (uploadedPhotos.length + files.length > 10) {
+                showToast('Maksimal 10 foto yang diperbolehkan!', 'warning');
+                return;
+            }
+
+            files.forEach(file => {
+                if (file.size > 5 * 1024 * 1024) {
+                    showToast(`Foto ${file.name} melebihi batas 5MB!`, 'warning');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const base64Str = e.target.result.split(',')[1];
+                    uploadedPhotos.push({
+                        name: file.name,
+                        mimeType: file.type,
+                        base64: base64Str,
+                        dataUrl: e.target.result
+                    });
+                    renderPhotoPreviews();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderPhotoPreviews() {
+            const grid = document.getElementById('photo-preview-grid');
+            if (!grid) return;
+
+            if (uploadedPhotos.length === 0) {
+                grid.classList.add('hidden');
+                grid.innerHTML = '';
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            grid.innerHTML = uploadedPhotos.map((photo, index) => `
+                <div class="relative group aspect-square rounded-xl overflow-hidden border border-customborder bg-gray-100 shadow-2xs">
+                    <img src="${photo.dataUrl}" alt="Preview" class="w-full h-full object-cover">
+                    <button type="button" onclick="removePhoto(${index})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600 text-white text-xs flex items-center justify-center opacity-90 hover:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/60 text-white text-[9px] font-mono">
+                        #${index + 1}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function removePhoto(index) {
+            uploadedPhotos.splice(index, 1);
+            renderPhotoPreviews();
+        }
+
+        function handlePdfSelect(event, inputId, labelId) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (file.type !== 'application/pdf') {
+                showToast('File harus berformat PDF!', 'warning');
+                event.target.value = '';
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('Ukuran PDF maksimal 10MB!', 'warning');
+                event.target.value = '';
+                return;
+            }
+
+            document.getElementById(labelId).innerText = file.name;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const base64Str = e.target.result.split(',')[1];
+                const fileData = {
+                    name: file.name,
+                    size: file.size,
+                    base64: base64Str
+                };
+
+                if (inputId === 'pdfKegiatan') pdfKegiatanData = fileData;
+                if (inputId === 'pdfKeuangan') pdfKeuanganData = fileData;
+
+                showToast(`File ${file.name} berhasil dimuat.`, 'info');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+
+            // Validate uploads
+            if (uploadedPhotos.length === 0) {
+                showToast('Mohon unggah minimal 1 foto dokumentasi kegiatan!', 'warning');
+                return;
+            }
+
+            const submitBtn = document.getElementById('btn-submit');
+            const progressContainer = document.getElementById('submit-progress-container');
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-status-text');
+            const progressPercent = document.getElementById('progress-percentage-text');
+
+            // Collect Form Data
+            const payload = {
+                password: document.getElementById('aksesPassword').value,
+                namaKetua: document.getElementById('namaKetua').value.trim(),
+                whatsapp: document.getElementById('whatsapp').value.trim(),
+                ekstrakurikuler: document.getElementById('ekstrakurikuler').value,
+                pembina: document.getElementById('pembina').value.trim(),
+                tahunAjaran: document.getElementById('tahunAjaran').value,
+                semester: document.getElementById('semester').value,
+                namaKegiatan: document.getElementById('namaKegiatan').value.trim(),
+                jenisKegiatan: document.getElementById('jenisKegiatan').value,
+                tanggalKegiatan: document.getElementById('tanggalKegiatan').value,
+                lokasi: document.getElementById('lokasi').value.trim(),
+                jumlahPeserta: document.getElementById('jumlahPeserta').value,
+                deskripsi: document.getElementById('deskripsi').value.trim(),
+                fotoFiles: uploadedPhotos,
+                pdfKegiatan: pdfKegiatanData,
+                pdfKeuangan: pdfKeuanganData
+            };
+
+            // UI Progress State
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50');
+            progressContainer.classList.remove('hidden');
+
+            let currentProgress = 0;
+            const progressInterval = setInterval(() => {
+                if (currentProgress < 90) {
+                    currentProgress += 10;
+                    progressBar.style.width = currentProgress + '%';
+                    progressPercent.innerText = currentProgress + '%';
+                }
+            }, 300);
+
+            // Link Appscript
+            const scriptUrl = 'https://script.google.com/macros/s/AKfycbxfEwOADnb9QJ2OzweC50AJ06_CAPFinAVM-qmTCY5KHuXXj2Oio9IlIDVOAeVERXYhfA/exec';
+
+            try {
+                let responseData;
+
+                if (scriptUrl) {
+                    // Send real POST request to Google Apps Script
+                    progressText.innerText = "Data sedang dikirim, Mohon jangan meninggalkan halaman ini hingga proses selesai";
+                    const res = await fetch(scriptUrl, {
+                        method: "POST",
+                        body: JSON.stringify(payload)
+                    });
+
+                    const text = await res.text();
+
+                    try {
+                        responseData = JSON.parse(text);
+                    } catch (e) {
+                        console.error(text);
+                        throw new Error("Google Apps Script tidak mengembalikan JSON.");
+                    }
+                } else {
+                    // Simulation mode if no GAS endpoint URL provided
+                    progressText.innerText = "Modus Simulasi: Menyimpan ke Log Lokal...";
+                    await new Promise(r => setTimeout(r, 1800));
+                    const mockCount = Math.floor(1000 + Math.random() * 9000);
+                    responseData = {
+                        status: 'success',
+                        nomorLaporan: `LAP-2026-${mockCount}`,
+                        message: 'Laporan berhasil dikirim (Simulasi Standalone)'
+                    };
+                }
+
+                clearInterval(progressInterval);
+                progressBar.style.width = '100%';
+                progressPercent.innerText = '100%';
+
+                if (responseData.status === 'success') {
+                    showToast(`Laporan Berhasil Terkirim! No ID: ${responseData.nomorLaporan}`, 'success');
+                    
+                    // Save to local history
+                    saveToLocalHistory({
+                        id: responseData.nomorLaporan,
+                        ekskul: payload.ekstrakurikuler,
+                        kegiatan: payload.namaKegiatan,
+                        ketua: payload.namaKetua,
+                        tanggal: payload.tanggalKegiatan,
+                        time: new Date().toLocaleDateString('id-ID')
+                    });
+
+                    resetForm();
+                } else {
+                    showToast(`Gagal: ${responseData.message}`, 'error');
+                }
+
+            } catch (err) {
+                clearInterval(progressInterval);
+                showToast('Terjadi kesalahan jaringan saat pengiriman!', 'error');
+                console.error(err);
+            } finally {
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-50');
+                    progressContainer.classList.add('hidden');
+                    progressBar.style.width = '0%';
+                }, 1000);
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('reportForm').reset();
+            uploadedPhotos = [];
+            pdfKegiatanData = null;
+            pdfKeuanganData = null;
+            renderPhotoPreviews();
+            document.getElementById('pdf-kegiatan-name').innerText = 'Belum ada file dipilih';
+            document.getElementById('pdf-keuangan-name').innerText = 'Belum ada file dipilih';
+        }
+
+        function saveToLocalHistory(record) {
+            const history = JSON.parse(localStorage.getItem('LAPORAN_HISTORY') || '[]');
+            history.unshift(record);
+            localStorage.setItem('LAPORAN_HISTORY', JSON.stringify(history));
+            renderHistoryTable();
+        }
+
+        function renderHistoryTable() {
+            const tbody = document.getElementById('history-table-body');
+            if (!tbody) return;
+
+            const history = JSON.parse(localStorage.getItem('LAPORAN_HISTORY') || '[]');
+            if (history.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-4 py-8 text-center text-gray-400 font-medium">
+                            Belum ada laporan dikirimkan dari peramban ini.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = history.map(item => `
+                <tr class="hover:bg-gray-50 transition-colors">
+                    <td class="px-4 py-3 font-mono font-bold text-primary">${item.id}</td>
+                    <td class="px-4 py-3 font-semibold text-darktext">${item.ekskul}</td>
+                    <td class="px-4 py-3 text-gray-700">${item.kegiatan}</td>
+                    <td class="px-4 py-3 text-gray-600">${item.ketua}</td>
+                    <td class="px-4 py-3 text-gray-500">${item.tanggal}</td>
+                    <td class="px-4 py-3">
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                            Tersimpan
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function clearLocalHistory() {
+            localStorage.removeItem('LAPORAN_HISTORY');
+            renderHistoryTable();
+            showToast('Log lokal berhasil dibersihkan.', 'info');
+        }
+
+        function initGalleryFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const galleryCards = document.querySelectorAll('.gallery-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-primary', 'text-white');
+                        b.classList.add('bg-white', 'text-gray-600');
+                    });
+                    btn.classList.add('active', 'bg-primary', 'text-white');
+                    btn.classList.remove('bg-white', 'text-gray-600');
+
+                    const filter = btn.getAttribute('data-filter');
+                    galleryCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        function openLightbox(title, org, category) {
+            document.getElementById('lightbox-title').innerText = title;
+            document.getElementById('lightbox-org').innerText = org;
+            document.getElementById('lightbox-category').innerText = category;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-xl text-xs font-bold text-white shadow-xl flex items-center justify-between gap-3 pointer-events-auto transform translate-y-2 transition-all duration-300 ${
+                type === 'success' ? 'bg-emerald-700' :
+                type === 'warning' ? 'bg-amber-600' :
+                type === 'error' ? 'bg-red-600' : 'bg-primary-dark'
+            }`;
+
+            const iconMap = {
+                success: 'fa-circle-check',
+                warning: 'fa-triangle-exclamation',
+                error: 'fa-circle-xmark',
+                info: 'fa-circle-info'
+            };
+
+            toast.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid ${iconMap[type]} text-sm"></i>
+                    <span>${message}</span>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-white opacity-80 hover:opacity-100">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
